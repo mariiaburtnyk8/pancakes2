@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NHOP — Pancakes you feel before you taste.</title>
+  <meta name="description" content="National House of Pancakes — fluffy stacks, bottomless syrup, and the happiest flip in America. Reserve a booth, pick your stack, leave in a better mood." />
+
+  <!-- Satoshi — body / UI (Fontshare CDN) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
+
+  <!-- Space Mono — retro monospace for phone/number inputs (no watermark glyphs) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" />
+
+  <!-- Fraunces — display fallback until Atomic Beers is fully licensed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@900&display=swap" />
+
+  <!-- Local styles -->
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       Custom cursor (desktop) — gets JS-driven via main.js
+       ========================================================= -->
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       NAV
+       ========================================================= -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="/" class="nav__logo" aria-label="NHOP home">NHOP</a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#reserve">Reserve</a>
+      </nav>
+      <a href="#reserve" class="btn">Reserve a table</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         HERO — poster-style centered composition
+         Display headline wraps above and below the photo.
+         All entrance animations are CSS-driven via .fx-* helpers.
+         ========================================================= -->
+    <section class="hero" id="hero">
+
+      <!-- Full-bleed background video; poster = static photo until video loads.
+           Hosted on Cloudinary — `.mp4` URL triggers their auto-transcode so
+           Chrome/Edge/Firefox get H.264 instead of the original .mov.
+           f_auto + q_auto = best codec & quality the browser supports. -->
+      <video class="hero__bg-video"
+             autoplay muted loop playsinline preload="auto"
+             poster="assets/images/hero.jpg"
+             aria-hidden="true">
+        <source src="https://res.cloudinary.com/dksohsy0i/video/upload/f_auto,q_auto/v1777216780/video_NHOP_new_gornui.mp4" type="video/mp4">
+        <source src="https://res.cloudinary.com/dksohsy0i/video/upload/v1777216780/video_NHOP_new_gornui.mov" type="video/quicktime">
+      </video>
+
+      <!-- Gradient overlay — left-heavy so text stays readable -->
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <!-- Left content -->
+      <div class="container hero__content">
+        <div class="hero__left">
+
+          <!-- Location + rating badges — inline row above title -->
+          <div class="hero__badges fx-fade" style="--d:120ms">
+            <span class="hero__badge">📍 211 N Kings Hwy, Myrtle Beach, SC</span>
+            <span class="hero__badge">⭐ 4.7 · 36K+ Google reviews</span>
+          </div>
+
+          <h1 class="hero-title fx-rise" style="--d:300ms">
+            National House<br>of <em>Pancakes</em>
+          </h1>
+          <p class="lead hero__lead fx-fade" style="--d:600ms">
+            Myrtle Beach's most-loved breakfast spot. Hand-flipped stacks,
+            bottomless syrup, and 36,000 Google fans who always come back
+            for seconds.
+          </p>
+          <div class="hero__cta fx-fade" style="--d:850ms">
+            <a href="#reserve" class="btn" data-cursor="grow">Reserve a table</a>
+            <a href="#menu" class="btn btn--ghost" data-cursor="grow">See the menu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-right: featured dish card -->
+      <div class="hero__dish fx-fade" style="--d:1100ms">
+        <span class="hero__dish-tag">Now serving</span>
+        <p class="hero__dish-name">Red Velvet Stack</p>
+        <p class="hero__dish-sub">Strawberry · whipped cream · velvet batter</p>
+      </div>
+
+    </section>
+
+    <!-- Wave divider: hero → menu -->
+    <div class="wave-divider" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         MENU — Crumbl-style horizontal cards
+         Each card: photo on one side (alternating L/R), title + desc + CTAs
+         on the other. Default has no fill — hover triggers a coloured wash
+         via ::before. Pink/brown alternate down the column.
+         ========================================================= -->
+    <section class="section menu" id="menu">
+      <div class="container">
+
+        <header class="menu__head">
+          <h2 class="menu__title">Classic Stacks</h2>
+          <p class="menu__lead">
+            Fan favorites, here to stay. Stack 'em high, flip 'em fresh, and pour
+            a generous puddle of maple — your booth's already warm.
+          </p>
+        </header>
+
+        <div class="menu__list">
+
+          <article class="menu-card menu-card--pink" data-cursor="grow" style="--i:0">
+            <div class="menu-card__photo-wrap">
+              <img class="menu-card__photo" src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777251869/01_card_2_h9vsac.png" alt="Classic Buttermilk pancake stack" loading="lazy" />
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Classic Buttermilk</h3>
+              <p class="menu-card__desc">Three pancakes stacked high, a curl of whipped salted butter melting into the top, warm Vermont maple poured table-side. The original — humble, fluffy, and impossible to put down.</p>
+              <div class="menu-card__cta">
+                <a href="#reserve" class="btn btn--ghost" data-cursor="grow">Learn more</a>
+                <a href="#reserve" class="btn" data-cursor="grow">Order now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--brown" data-cursor="grow" style="--i:1">
+            <div class="menu-card__photo-wrap">
+              <img class="menu-card__photo" src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777251870/02_card_2_n4ammc.png" alt="Wildberry Stack with berries" loading="lazy" />
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Wildberry Stack</h3>
+              <p class="menu-card__desc">Wild Maine blueberries, raspberries straight from the punnet, lemon-zest mascarpone, and a slow-pour citrus curd. Bright, tart, stacked tall enough to lean — and engineered for an unfiltered photo.</p>
+              <div class="menu-card__cta">
+                <a href="#reserve" class="btn btn--ghost" data-cursor="grow">Learn more</a>
+                <a href="#reserve" class="btn" data-cursor="grow">Order now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--pink" data-cursor="grow" style="--i:2">
+            <div class="menu-card__photo-wrap">
+              <img class="menu-card__photo" src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777251870/03_card_2_t2hqu7.png" alt="S'mores Soirée pancakes" loading="lazy" />
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">S'mores Soirée</h3>
+              <p class="menu-card__desc">Torched marshmallow fluff, slow-melted dark-chocolate ganache, buttery graham-cracker crumble dusted on top. Campfire energy with dining-room manners — best eaten while it's still steaming.</p>
+              <div class="menu-card__cta">
+                <a href="#reserve" class="btn btn--ghost" data-cursor="grow">Learn more</a>
+                <a href="#reserve" class="btn" data-cursor="grow">Order now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--brown" data-cursor="grow" style="--i:3">
+            <div class="menu-card__photo-wrap">
+              <img class="menu-card__photo" src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777251874/04_card_2_ygkzel.png" alt="Banana Foster pancakes" loading="lazy" />
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Banana Foster</h3>
+              <p class="menu-card__desc">Bananas caramelised in brown butter and dark-rum glaze, drizzled with vanilla cream and finished with a handful of toasted pecans. New Orleans on a slow Sunday morning, in stack form.</p>
+              <div class="menu-card__cta">
+                <a href="#reserve" class="btn btn--ghost" data-cursor="grow">Learn more</a>
+                <a href="#reserve" class="btn" data-cursor="grow">Order now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--pink" data-cursor="grow" style="--i:4">
+            <div class="menu-card__photo-wrap">
+              <img class="menu-card__photo" src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777251874/05_card_2_qluf9r.png" alt="Chocolate &amp; Reese's Extreme Stack" loading="lazy" />
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Chocolate &amp; Reese's</h3>
+              <p class="menu-card__desc">Cocoa-batter pancakes, melted Reese's peanut-butter cups, a glossy dark-fudge ribbon, and a salty peanut crunch on top. Engineered to be photographed before the first bite — and gone five minutes later.</p>
+              <div class="menu-card__cta">
+                <a href="#reserve" class="btn btn--ghost" data-cursor="grow">Learn more</a>
+                <a href="#reserve" class="btn" data-cursor="grow">Order now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--brown" data-cursor="grow" style="--i:5">
+            <div class="menu-card__photo-wrap">
+              <img class="menu-card__photo" src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777251873/06_card_2_frzriu.png" alt="Nutella Strawberry Banana Blast" loading="lazy" />
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Nutella Banana Blast</h3>
+              <p class="menu-card__desc">Warm Nutella drizzled in lazy ribbons, ripe banana coins, fresh strawberry slices, and a final dusting of icing sugar. Childhood breakfast — but engineered for grown-ups with good cameras.</p>
+              <div class="menu-card__cta">
+                <a href="#reserve" class="btn btn--ghost" data-cursor="grow">Learn more</a>
+                <a href="#reserve" class="btn" data-cursor="grow">Order now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--pink" data-cursor="grow" style="--i:6">
+            <div class="menu-card__photo-wrap">
+              <img class="menu-card__photo" src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777251875/07_card_2_dtjh0a.png" alt="Southern Fried Chicken &amp; Waffles" loading="lazy" />
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Chicken &amp; Waffles</h3>
+              <p class="menu-card__desc">Buttermilk-brined chicken tenders fried gold, set on a Belgian-style waffle with scallion, finished with a generous slick of chili hot honey. Sweet, salty, crunchy — engineered for a long, lazy brunch.</p>
+              <div class="menu-card__cta">
+                <a href="#reserve" class="btn btn--ghost" data-cursor="grow">Learn more</a>
+                <a href="#reserve" class="btn" data-cursor="grow">Order now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--brown" data-cursor="grow" style="--i:7">
+            <div class="menu-card__photo-wrap">
+              <img class="menu-card__photo" src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777251874/08_card_2_xg8wk4.png" alt="Shrimp &amp; Grits" loading="lazy" />
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Shrimp &amp; Grits</h3>
+              <p class="menu-card__desc">Stone-ground white grits cooked low and slow, blackened gulf shrimp, smoky cajun butter, fresh scallion, a squeeze of lemon. Low-country comfort served in a high-ceiling room — exactly as it should be.</p>
+              <div class="menu-card__cta">
+                <a href="#reserve" class="btn btn--ghost" data-cursor="grow">Learn more</a>
+                <a href="#reserve" class="btn" data-cursor="grow">Order now</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT — split layout: photo left, cream panel right
+         Sits as section 3, directly after the menu cards.
+         ========================================================= -->
+    <section class="section about-split" id="about">
+      <div class="container">
+        <div class="about-split__inner">
+          <div class="about-split__photo">
+            <img
+              src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777217179/hf_20260423_203737_e9cdad94-0702-4e68-83c5-fb30a6837ba9_1_it24z4.png"
+              alt="NHOP guest going wild over a towering pancake stack"
+              loading="lazy" decoding="async" />
+          </div>
+          <div class="about-split__panel">
+            <h2 class="about-split__title">More than just<br>a pancake stop.</h2>
+            <p class="about-split__text">
+              NHOP is a family-run café spreading kindness, top-tier maple syrup,
+              and the fluffiest stacks in the South. We also support local foster
+              youth job programs through the NHOP Kindness Fund. Come for the
+              pancakes — stay because the booth feels like home.
+            </p>
+            <a href="#reserve" class="btn about-split__btn" data-cursor="grow">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave divider: about (burgundy) → reel (honey) — wavy bottom edge of dark section -->
+    <div class="wave-divider wave-divider--honey" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         REVIEWS — pinned horizontal-scroll reel of polaroid videos
+         The section is tall; a sticky child holds the heading + CTA
+         on top and a horizontal track of tilted polaroid cards below.
+         As the user scrolls vertically, JS translates the track on X.
+         ========================================================= -->
+    <section class="section reel" id="reviews">
+      <div class="reel__pin">
+
+        <div class="container reel__head">
+          <div class="reel__head-copy">
+            <span class="eyebrow">Scenes from the booth</span>
+            <h2>Real mouths. Real syrup.</h2>
+            <p class="lead u-mt-6">
+              Little moments, tall stacks — the kind you want to flip back to.
+            </p>
+          </div>
+          <a href="#reserve" class="btn" data-cursor="grow">Book your booth →</a>
+        </div>
+
+        <div class="reel__viewport">
+          <div class="reel__track" data-reel-track>
+
+            <figure class="reel-card" style="--tilt:-5deg; --lift:8px">
+              <div class="reel-card__media">
+                <video src="./assets/video/v1.mp4" poster="./assets/video/v1.jpg"
+                       autoplay muted loop playsinline preload="metadata"
+                       aria-label="A fresh pancake being flipped"></video>
+              </div>
+              <figcaption class="reel-card__meta">
+                <p class="reel-card__quote">Worth every mile.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="reel-card" style="--tilt:5deg; --lift:-18px">
+              <div class="reel-card__media">
+                <video src="./assets/video/v2.mp4" poster="./assets/video/v2.jpg"
+                       autoplay muted loop playsinline preload="metadata"
+                       aria-label="Pancakes stacking up on the plate"></video>
+              </div>
+              <figcaption class="reel-card__meta">
+                <p class="reel-card__quote">Pink booth fever.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="reel-card" style="--tilt:-3deg; --lift:22px">
+              <div class="reel-card__media">
+                <video src="./assets/video/v3.mp4" poster="./assets/video/v3.jpg"
+                       autoplay muted loop playsinline preload="metadata"
+                       aria-label="Warm maple syrup pouring over pancakes"></video>
+              </div>
+              <figcaption class="reel-card__meta">
+                <p class="reel-card__quote">Texted my ex.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="reel-card" style="--tilt:4deg; --lift:-6px">
+              <div class="reel-card__media">
+                <video src="./assets/video/v4.mp4" poster="./assets/video/v4.jpg"
+                       autoplay muted loop playsinline preload="metadata"
+                       aria-label="A tall stack glowing under warm light"></video>
+              </div>
+              <figcaption class="reel-card__meta">
+                <p class="reel-card__quote">Ten out of ten.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="reel-card" style="--tilt:-6deg; --lift:14px">
+              <div class="reel-card__media">
+                <video src="./assets/video/v5.mp4" poster="./assets/video/v5.jpg"
+                       autoplay muted loop playsinline preload="metadata"
+                       aria-label="Butter melting on the top of a hot stack"></video>
+              </div>
+              <figcaption class="reel-card__meta">
+                <p class="reel-card__quote">Fluffy. Emotional.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="reel-card" style="--tilt:6deg; --lift:-12px">
+              <div class="reel-card__media">
+                <video src="./assets/video/v6.mp4" poster="./assets/video/v6.jpg"
+                       autoplay muted loop playsinline preload="metadata"
+                       aria-label="First bite taken out of a pancake"></video>
+              </div>
+              <figcaption class="reel-card__meta">
+                <p class="reel-card__quote">Brunch crush.</p>
+              </figcaption>
+            </figure>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LAYERS section removed — Anatomy of a stack block was here.
+         May return later as a dedicated 3D assembly video section. -->
+
+
+    <!-- =========================================================
+         RESERVE — unified card: form left + photo right (BunBite ref)
+         Dark burgundy bg flows seamlessly into footer blob.
+         ========================================================= -->
+    <section class="section reserve" id="reserve">
+      <div class="container">
+
+        <!-- One cream card: form side + photo side -->
+        <div class="reserve__card">
+
+          <!-- ---- Form side ---- -->
+          <div class="reserve__form-side">
+            <h2 class="reserve__title">Reserve Your Table</h2>
+            <p class="reserve__lead">Book your booth and come hungry — we'll have the syrup warm and the booth ready.</p>
+
+            <form class="reserve__form" id="reserveForm" novalidate>
+
+              <div class="reserve__row">
+                <div class="reserve__field">
+                  <label class="reserve__label" for="r-name">Full Name</label>
+                  <input id="r-name" type="text" class="reserve__input"
+                         placeholder="Your name" required autocomplete="name" />
+                </div>
+                <div class="reserve__field">
+                  <label class="reserve__label" for="r-email">Email Address</label>
+                  <input id="r-email" type="email" class="reserve__input"
+                         placeholder="your@email.com" required autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="reserve__row">
+                <div class="reserve__field">
+                  <label class="reserve__label" for="r-phone">Phone Number</label>
+                  <input id="r-phone" type="tel" class="reserve__input"
+                         placeholder="+1 (___) ___-____" autocomplete="tel" />
+                </div>
+                <div class="reserve__field">
+                  <label class="reserve__label" for="r-guests">Guests</label>
+                  <select id="r-guests" class="reserve__input reserve__select">
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                    <option value="6">6+ Guests</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="reserve__row">
+                <div class="reserve__field">
+                  <label class="reserve__label" for="r-date">Date</label>
+                  <input id="r-date" type="date" class="reserve__input" required />
+                </div>
+                <div class="reserve__field">
+                  <label class="reserve__label" for="r-time">Time</label>
+                  <select id="r-time" class="reserve__input reserve__select">
+                    <option value="" disabled selected>Select</option>
+                    <option value="08:00">8:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="17:00">5:00 PM</option>
+                    <option value="19:00">7:00 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="reserve__field">
+                <label class="reserve__label" for="r-message">Your Message</label>
+                <textarea id="r-message" class="reserve__input reserve__textarea"
+                          rows="3"
+                          placeholder="Birthday candles? Quiet booth? Dog bowl for your pup?"></textarea>
+              </div>
+
+              <button type="submit" class="reserve__submit">Make a Reservation</button>
+
+            </form>
+          </div>
+
+          <!-- ---- Photo side — flush to card edges ---- -->
+          <div class="reserve__photo-side">
+            <img src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777241480/hf_20260426_220126_98782551-8d54-4b0e-8d60-3075f4c4b0ec_dpnew0.png"
+                 alt="Happy guests enjoying pancakes at NHOP"
+                 loading="eager" decoding="async" />
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MERCH CTA — temporarily hidden -->
+  <!-- <section class="section merch-cta" id="merch"> ... </section> -->
+
+  <!-- =========================================================
+       FOOTER — BunBite-style composition:
+       · Dark burgundy blob at top with Opening Hours
+       · Cream area below: 3 columns Location / About+Socials / Contact
+       ========================================================= -->
+  <footer class="footer" id="footer">
+
+    <!-- ---- Hours blob ---- -->
+    <div class="footer__blob">
+      <!-- Scalloped-bottom SVG: solid dark area with 6 downward bumps -->
+      <svg class="footer__blob-svg" viewBox="0 0 1440 460"
+           preserveAspectRatio="none" aria-hidden="true"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 H1440 V330
+          C1360,440 1280,440 1200,330
+          C1120,440 1040,440  960,330
+          C 880,440  800,440  720,330
+          C 640,440  560,440  480,330
+          C 400,440  320,440  240,330
+          C 160,440   80,440    0,330
+          Z" fill="#390219"/>
+      </svg>
+      <div class="footer__blob-inner container">
+        <h2 class="footer__hours-title">Opening Hours</h2>
+        <div class="footer__hours-row">
+          <div class="footer__hours-item">
+            <span class="footer__hours-label">Mon – Fri</span>
+            <p class="footer__hours-time"><b>7</b><sup>AM</sup> &ndash; <b>10</b><sup>PM</sup></p>
+          </div>
+          <div class="footer__hours-sep" aria-hidden="true"></div>
+          <div class="footer__hours-item">
+            <span class="footer__hours-label">Sat – Sun</span>
+            <p class="footer__hours-time"><b>8</b><sup>AM</sup> &ndash; <b>11</b><sup>PM</sup></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Three-column info strip ---- -->
+    <div class="container footer__info">
+
+      <!-- Col 1: Location -->
+      <div class="footer__info-col">
+        <h3 class="footer__info-heading">Location</h3>
+        <p class="footer__info-address">211 N Kings Hwy<br>Myrtle Beach, SC 29577</p>
+        <a href="https://maps.google.com/?q=211+N+Kings+Hwy+Myrtle+Beach+SC"
+           target="_blank" rel="noopener" class="footer__visit-link">Visit us ↗</a>
+      </div>
+
+      <!-- Col 2: About + Socials -->
+      <div class="footer__info-col footer__info-col--center">
+        <h3 class="footer__info-heading">About Us</h3>
+        <p class="footer__info-text">
+          Myrtle Beach's most-loved breakfast spot — hand-flipped stacks,
+          bottomless syrup, and 36 000 Google fans who always come back for seconds.
+        </p>
+        <div class="footer__socials">
+          <a href="https://www.instagram.com/national_house_of_pancakes"
+             class="footer__social-btn" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4.4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@ilovenhop"
+             class="footer__social-btn" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.27 8.27 0 004.83 1.54V7.14a4.85 4.85 0 01-1.07-.45z"/>
+            </svg>
+          </a>
+          <a href="#facebook" class="footer__social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 3: Contact + Email subscribe -->
+      <div class="footer__info-col footer__info-col--right">
+        <h3 class="footer__info-heading">Contact Us</h3>
+        <form class="footer__subscribe" aria-label="Email newsletter">
+          <input type="email" class="footer__email-input"
+                 placeholder="Enter your email" aria-label="Email address" />
+          <button type="submit" class="footer__email-btn">Submit</button>
+        </form>
+        <div class="footer__contact-details">
+          <a href="tel:+18432550001">☎ (843) 255-0001</a>
+          <a href="mailto:hello@houseofpancakes.net">✉ hello@houseofpancakes.net</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ---- Legal strip ---- -->
+    <div class="container footer__bottom">
+      <span>All Rights Reserved · National House of Pancakes · 2026</span>
+      <span class="footer__legal">Open daily · 7am – 11pm</span>
+    </div>
+
+  </footer>
+
+  <!-- JS hooks: cursor, nav, ScrollTrigger, 3D mount -->
+  <!-- No type="module" so the file works when opened via file:// -->
+  <script src="./scripts/main.js" defer></script>
+  <script src="./scripts/reserve.js" defer></script>
+</body>
+</html>
